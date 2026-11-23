@@ -75,6 +75,26 @@ void postorder(struct node *root)
         printf("%d ", root->data);
     }
 }
+// Search an element in BST
+void search(struct node *root, int value)
+{
+    if(root == NULL)
+    {
+        printf("Element not found!");
+    }
+    else if(root->data == value)
+    {
+        printf("Element found!");
+    }
+    else if(value < root->data)
+    {
+        search(root->left, value);
+    }
+    else
+    {
+        search(root->right, value);
+    }
+}
 
 // Main function
 int main()
@@ -89,7 +109,8 @@ int main()
         printf("\n2. Inorder Traversal");
         printf("\n3. Preorder Traversal");
         printf("\n4. Postorder Traversal");
-        printf("\n5. Exit");
+        printf("\n5. Search");
+        printf("\n6. Exit");
 
         printf("\nEnter your choice: ");
         scanf("%d", &choice);
@@ -117,8 +138,15 @@ int main()
                 postorder(root);
                 break;
 
-            case 5:
-                exit(0);
+         case 5:
+               printf("Enter value to search: ");
+               scanf("%d", &value);
+               search(root, value);
+               break;
+
+        case 6:
+              exit(0);
+
 
             default:
                 printf("Invalid choice!");
@@ -127,4 +155,3 @@ int main()
 
     return 0;
 }
-
