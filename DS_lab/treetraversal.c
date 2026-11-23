@@ -1,0 +1,130 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+// Structure of a BST node
+struct node
+{
+    int data;
+    struct node *left;
+    struct node *right;
+};
+
+// Create a new node
+struct node* createNode(int value)
+{
+    struct node *newnode;
+
+    newnode = (struct node*)malloc(sizeof(struct node));
+
+    newnode->data = value;
+    newnode->left = NULL;
+    newnode->right = NULL;
+
+    return newnode;
+}
+
+// Insert a node into BST
+struct node* insert(struct node *root, int value)
+{
+    if(root == NULL)
+    {
+        return createNode(value);
+    }
+
+    if(value < root->data)
+    {
+        root->left = insert(root->left, value);
+    }
+    else if(value > root->data)
+    {
+        root->right = insert(root->right, value);
+    }
+
+    return root;
+}
+
+// Inorder Traversal (Left, Root, Right)
+void inorder(struct node *root)
+{
+    if(root != NULL)
+    {
+        inorder(root->left);
+        printf("%d ", root->data);
+        inorder(root->right);
+    }
+}
+
+// Preorder Traversal (Root, Left, Right)
+void preorder(struct node *root)
+{
+    if(root != NULL)
+    {
+        printf("%d ", root->data);
+        preorder(root->left);
+        preorder(root->right);
+    }
+}
+
+// Postorder Traversal (Left, Right, Root)
+void postorder(struct node *root)
+{
+    if(root != NULL)
+    {
+        postorder(root->left);
+        postorder(root->right);
+        printf("%d ", root->data);
+    }
+}
+
+// Main function
+int main()
+{
+    struct node *root = NULL;
+    int choice, value;
+
+    while(1)
+    {
+        printf("\n\n--- BINARY SEARCH TREE ---");
+        printf("\n1. Insert");
+        printf("\n2. Inorder Traversal");
+        printf("\n3. Preorder Traversal");
+        printf("\n4. Postorder Traversal");
+        printf("\n5. Exit");
+
+        printf("\nEnter your choice: ");
+        scanf("%d", &choice);
+
+        switch(choice)
+        {
+            case 1:
+                printf("Enter value: ");
+                scanf("%d", &value);
+                root = insert(root, value);
+                break;
+
+            case 2:
+                printf("Inorder Traversal: ");
+                inorder(root);
+                break;
+
+            case 3:
+                printf("Preorder Traversal: ");
+                preorder(root);
+                break;
+
+            case 4:
+                printf("Postorder Traversal: ");
+                postorder(root);
+                break;
+
+            case 5:
+                exit(0);
+
+            default:
+                printf("Invalid choice!");
+        }
+    }
+
+    return 0;
+}
+
